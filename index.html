@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ar" manifest="launcher.appcache">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مكتب يحيى للإلكترونيات | PS4 Host</title>
+<style>
+*{box-sizing:border-box}html,body{min-height:100%;margin:0}
+body{font-family:Tahoma,Arial,sans-serif;color:#f5e3b0;background:radial-gradient(ellipse at top,#1a2b43,#070b13 68%);display:grid;place-items:center;padding:22px}
+.panel{width:min(760px,100%);padding:30px 22px;text-align:center;border:1px solid #b9944d;border-radius:24px;background:linear-gradient(145deg,#17253a,#080e19);box-shadow:0 20px 65px #0009}
+.mark{width:62px;height:62px;margin:auto;display:grid;place-items:center;border-radius:18px;background:linear-gradient(135deg,#ffe6a1,#b78635);color:#101827;font-size:32px;font-weight:900}
+h1{font-size:clamp(22px,4vw,34px);margin:15px 0 6px;color:#f5d58d}
+.phone{font-size:21px;font-weight:bold;color:#fff;letter-spacing:1px}
+.tag{margin:18px 0 10px;color:#d0b16e;font-size:13px;letter-spacing:2px}
+#status{margin:22px auto 0;padding:16px;border-radius:14px;background:#101b2c;border:1px solid #67522e;color:#f8e6b8;font-size:18px;line-height:1.8}
+.small{margin-top:16px;color:#aebbd0;font-size:13px;line-height:1.8}
+</style>
+<script>
+(function(){
+ var ua=navigator.userAgent||'';
+ var m=ua.match(/PlayStation 4[ /]([0-9]+(?:\.[0-9]+)?)/i);
+ if(!m){window.__ps4fw=null;return;}
+ var fw=parseFloat(m[1]);window.__ps4fw=fw;
+ window.addEventListener('load',function(){
+   var target=null;
+   if(fw===5.05||fw===5.07) target='legacy.html';
+   else if(fw>=7.00&&fw<=8.52) target='legacy.html';
+   else if(fw>=9.00&&fw<=14.05) target='host/index.html';
+   if(target){document.getElementById('status').textContent='تم اكتشاف النظام '+m[1]+' — جارٍ فتح المسار المتوافق…';setTimeout(function(){location.replace(target);},350);}
+   else document.getElementById('status').textContent='إصدار النظام '+m[1]+' غير موجود ضمن الملفات المرفقة.';
+ },false);
+})();
+</script>
+</head>
+<body>
+<main class="panel" dir="rtl">
+ <div class="mark">Y</div>
+ <h1>مكتب يحيى للإلكترونيات</h1>
+ <div class="phone">07732954749</div>
+ <div class="tag">UNIFIED PS4 HOST</div>
+ <div id="status">جارٍ فحص جهاز PS4 وإصدار النظام…</div>
+ <div class="small">يتم اختيار مسار واحد حسب إصدار النظام، ولا يتم تشغيل ملفات إصدارات مختلفة معاً.<br>لأول استخدام، افتح الصفحة مع اتصال إنترنت حتى تكتمل ملفات التخزين المؤقت.</div>
+</main>
+</body>
+</html>
